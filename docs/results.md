@@ -45,3 +45,5 @@ The runner sent only the PNG and question plus the answer-format instruction. JS
 | Reported API cost | $0 |
 
 This shows failure on this image-only protocol, not a general claim about the model. The result cannot distinguish misreading figures or links from applying the rules incorrectly. Structured-input controls and blinded human review are still needed to separate these explanations.
+
+See the [dataset validity audit](dataset-audit.md) for the independent field checks, the evidence-reuse confound and the nine-case structured-input Qwen control. Do not interpret the published demo as isolating evidence reuse.
