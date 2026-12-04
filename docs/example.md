@@ -8,4 +8,4 @@ Read [reference A](../examples/example-a.png), then [intervention B](../examples
 | Evidence reused | INR 0 | None |
 | Style changed | INR 3,400 | R1 |
 
-In B, evidence attached to R1 is also assigned to another request. The release rule explicitly disqualifies reused evidence. In C, the original links and holds are unchanged.
+In B, R1 acquires a link to E3, which is already assigned to R4. That makes E3 shared **and** changes R1’s linked total from INR 3,400 to INR 12,900. The gold answer remains correct, but the example does not isolate the reuse rule: either condition can disqualify R1. In C, the original links and holds are unchanged.
