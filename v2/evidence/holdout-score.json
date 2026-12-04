@@ -1,0 +1,20 @@
+{
+  "image/read_status": {
+    "total": 54,
+    "valid": 54,
+    "correct": 54,
+    "ab_total": 18,
+    "ab_correct": 18,
+    "abc_total": 18,
+    "abc_correct": 18
+  },
+  "image/clear_hold": {
+    "total": 54,
+    "valid": 54,
+    "correct": 54,
+    "ab_total": 18,
+    "ab_correct": 18,
+    "abc_total": 18,
+    "abc_correct": 18
+  }
+}

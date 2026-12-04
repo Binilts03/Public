@@ -1,5 +1,7 @@
 # AuditBoard Bench
 
+**Current Innodata entry:** [Release Board](v2/README.md), the rebuilt benchmark with [verified results on 108 held-out images](v2/RESULTS.md) and [submission copy](docs/submission.md). The original reconciliation experiment below is retained for comparison; it is not the submission dataset.
+
 **Can a vision model follow the evidence, or is it just reading the amounts?**
 
 AuditBoard Bench generates synthetic payment reconciliation workboards. A model sees a PNG and must return the exact total eligible for release and the IDs that support it. No live records, personal data, or transactions are used.

@@ -1,0 +1,29 @@
+{
+  "model": "Qwen3-VL-2B-Instruct-Q8_0",
+  "image_minimum_tokens": 512,
+  "seed": 20261204,
+  "max_tokens": 48,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "request_id": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "D",
+          "F"
+        ]
+      }
+    },
+    "required": [
+      "request_id"
+    ],
+    "additionalProperties": false
+  },
+  "groups_per_family": 18,
+  "controls": false,
+  "public_sha256": "80c7df6a675cf9617bcbd688a9c72def50aa5d00ea24269669c4b5f93658b3a6",
+  "facts_sha256": "be228ecd04886a1ce2d9ed9e1a2923b8a46ce6aebdda96c7cd08b0ac3fbbbde2",
+  "gold_sha256": "996084fa69194600e42402beafc1fb388ccac094e766c0ba5d7340fcd9c24ee5"
+}

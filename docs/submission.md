@@ -1,11 +1,18 @@
-# Innodata submission copy
+# Innodata AI Hackathon: AuditBoard Bench, Release Board edition
 
-**Title:** AuditBoard Bench
+**Track:** Visual Task Factory  
+**Title:** AuditBoard Bench: Does a vision model follow a payment hold?
 
-**Short description:** A visual task factory that tests whether multimodal models can follow evidence links and payment controls in synthetic reconciliation workboards.
+**Short description:** A synthetic visual task factory that tests whether a model can read a release status, bind approval and hold fields to the same request, change its answer after a meaningful edit, and preserve it after a cosmetic edit.
 
-**Project summary:** AuditBoard Bench generates paired visual reasoning problems from synthetic payment requests. It holds the visible amounts steady while changing a link, moving a hold, or duplicating an evidence assignment. It also redraws the same facts without changing the answer. Independent row- and column-oriented solvers agree on reference answers, and a pixel validator checks the rendered relationships. The benchmark scores the exact amount and supporting request IDs, individually and across triplets. The release package documents the measurements and the distinction between a template-aware baseline and frontier evaluation.
+**What it does:** Each board has four request rows. One family asks the model to identify the request marked READY. The other asks it to identify the request that is both APPROVED and CLEAR. For each case, the factory produces a reference board, an intervention that swaps which row qualifies without changing the visible word counts, and a redraw whose answer stays the same. Cases use explicit labels, large type, and no color-only distinctions.
 
-**AI disclosure:** ChatGPT helped write and review code, tests, documentation, and the demo. Generated workboards contain no real payment records or personal data. The demo uses synthetic narration.
+**How we verified it:** The evaluation set contains 108 images in 36 triplets; a separate 12-image pilot uses disjoint row layouts within each family. A rule engine and a separately implemented oracle agree before an image is exported. Layout-aware OCR then re-reads the PNGs, verifies each field and recomputes the answer. All 120 core PNGs passed this check. It is not an independent human review. Gold answers are kept out of all image-model requests and distributed separately from model inputs.
 
-**Portal checklist:** Add the public repository URL, link to technical documentation, and the three-minute demo. Verify the current event terms, particularly the right-of-first-refusal clause, before accepting them. Confirm registration and submission in the Hack2skill dashboard and save the receipt.
+**Observed model results:** Local Qwen3-VL-2B got 108/108 held-out IDs and 36/36 whole triplets correct. The 12-image pilot and four text controls all passed. This is a capability check, not a frontier comparison.
+
+**How to interpret results:** Use exact request-ID accuracy, correct reference/intervention pairs, and complete-triplet accuracy. A deterministic responder given only the unordered text fields cannot get both members of a decisive pair right. These tasks are an interpretable capability calibration suite, not a frontier leaderboard, a human readability study, or payment authorization software. The original multi-rule/arithmetic experiment and its confound are documented separately rather than pooled into the new score.
+
+**Development disclosure:** ChatGPT assisted with design, implementation, testing, documentation, and the synthetic-narration demo. This submission uses no client data or real payment records. The evaluation uses a locally run open-weight model; no paid API calls were needed for the rebuilt dataset.
+
+**Portal materials:** Use the public `auditboard-bench` branch, the technical report, and the new Release Board MP4. The older reconciliation demo is superseded. Use the judge archive if the organizer requests dataset files, and the input-only archive for anyone running independent inference.

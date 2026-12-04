@@ -1,0 +1,10 @@
+{
+  "raster_fields_and_answers": true,
+  "status_correct": 6,
+  "status_total": 6,
+  "hold_pairs_correct": 2,
+  "hold_pairs_total": 2,
+  "structured_correct": 4,
+  "structured_total": 4,
+  "gate_passed": true
+}
