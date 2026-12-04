@@ -15,3 +15,16 @@ The published examples illustrate the protocol and must not be included in a bli
 | All three versions correct | 54/54 |
 
 The baseline used image pixels to recover markers and hold scope, Tesseract to transcribe requests and evidence, and fixed rules to compute eligibility. It read no reference answers before scoring. It shows that these generated tasks are solvable by a layout-aware system under the benchmark's own conventions; it is not evidence that general OCR, humans, or frontier models perform the same way.
+
+## Observed: local SmolVLM2 format smoke test
+
+We ran [SmolVLM2‑500M](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct) at revision `4cde9d208e19519c36917aa170fffc7e381aa0ad` on CPU, with greedy decoding and the runner's 80-new-token limit. The pilot used 27 images: one complete triplet per mechanism/tier combination from the 162-image reproduction set (seed `20261204`; zero-based group index `% 6 == 2`).
+
+| Metric | Observed |
+|---|---:|
+| Transport/inference responses | 27/27 |
+| Parseable JSON responses | 0/27 |
+| Exact amount and supporting IDs | 0/27 |
+| Complete triplets | 0/9 |
+
+This is an output-format failure under this model and decoding configuration. It does **not** establish that the model could not read the image or reason about the rules. We stopped the small-model pilot rather than extrapolate to all 162 images. A follow-up should verify structured output under a separate pilot protocol before measuring frontier-model accuracy.
