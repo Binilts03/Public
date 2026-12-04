@@ -23,3 +23,7 @@ All 108 calls returned a valid request ID, with zero missing or invalid outputs.
 ## Uses and limits
 
 The core is a reproducible capability check on legible boards. It does not measure arithmetic, benchmark frontier reasoning, or establish human accuracy. There was no blinded human review. A high score on these tasks is evidence that the tested model can handle these specific layouts and rules; it should not be used as a ranking among stronger models without a separate, harder and independently calibrated tier.
+
+## Optional harder diagnostic: duplicated evidence
+
+The identical local model also attempted two development triplets (six images) from the rebuilt, isolated uniqueness family, and the two matched structured controls for the first triplet. It answered **3/6 images** exactly, **0/2 complete triplets**, and **0/2 structured controls**. All eight outputs were valid. This small diagnostic was kept outside the core: it shows the model did not merely have difficulty reading the image, and provides a direction for harder future cases. It is not a held-out model accuracy estimate.
