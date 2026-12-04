@@ -1,19 +1,38 @@
-# External Capability Substrate — A/B/C/D Falsification Benchmark
+# AuditBoard Bench
 
-## Research note
+**Can a vision model follow the evidence, or is it just reading the amounts?**
 
-[When Better Tool Retrieval Did Not Improve Measured Agent Tool Use](docs/research/agent-tool-retrieval.md) (1 November 2026) reports the gateway pilot's offline retrieval results, paired OpenCode tool-use grades, and a synthetic context-reduction experiment. It explains the [experimental figure](docs/research/tool_retrieval_evaluation_figure.svg), methods and limitations. The article cites the exact baseline code revision; it does **not** claim improved coding accuracy, production readiness or reduced total agent costs.
+AuditBoard Bench generates synthetic payment reconciliation workboards. A model sees a PNG and must return the exact total eligible for release and the IDs that support it. No live records, personal data, or transactions are used.
 
-Locked scope: OpenCode + Claude API first, ~1k corpus, new repo.
+![Synthetic reconciliation workboard](examples/example-a.png)
 
-North-star: can one substrate give harnesses large-universe access with materially less burden/pollution than modern MCP gateway + native deferred Tool Search, preserving real typed tools and native permissions? If A/B ≈ C/D after fair eval: stop, use modern MCP + Tool Search.
+A workboard places amounts, approvals, evidence links, and hold brackets in one image. A one-dot edit can change which payments are eligible without changing the visible text. Changing the presentation alone should leave the answer unchanged.
 
-Arms:
-- A: one MCP gateway + native deferred search + ordinary results
-- B: A + enriched metadata + specialized retrieval/rerank, still demand-loaded
-- C: B + high-confidence 0–N prefetch + native fallback, abstention allowed
-- D: C + bounded deterministic projection + lossless ref
+## Reproduce
 
-See `corpus/`, `tasks/`, `harness/`, `evals/`. Decisions in `docs/adr/`.
+Use Linux/WSL, Python 3.12, and DejaVu Sans fonts (`fonts-dejavu-core` on Debian/Ubuntu). Set `AUDITBOARD_FONT_DIR` if the fonts are installed elsewhere.
 
-History preserved: prior skill-discovery proposal cleared in commit `9af998d`, not rewritten.
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -v
+python benchmark.py --seed 20261204 --out run-main
+```
+
+The generator writes 162 PNGs in 54 triplets: six for each combination of three mechanisms and three difficulty tiers. A fresh output path is required. The evaluator receives only the task question and individual PNG. Keep `run-main/private/`, seeds for future held-out trials, and evaluation logs out of model prompts. The published seed is a reproduction seed, not a secure benchmark split.
+
+```sh
+# Set OPENROUTER_API_KEY securely in your environment. Start with one real image.
+python evaluate.py --provider openrouter --model YOUR_IMAGE_MODEL \
+  --public run-main/public --out run-openrouter --limit 1
+# Resume the same configuration without --limit for the full set.
+python score.py run-main/private/answers.json run-openrouter/responses.json
+# Optional OCR/rule baseline, using a local Tesseract binary with English data:
+python ocr_baseline.py run-main/public run-main/ocr-responses.json
+python score.py run-main/private/answers.json run-main/ocr-responses.json
+```
+
+The runner also supports Ollama Cloud (`--provider ollama`, `OLLAMA_API_KEY`) and a pinned local SmolVLM2 checkpoint. See [method and limitations](docs/method.md), [results](docs/results.md), and [the annotated example](docs/example.md).
+
+This is an Innodata Visual Task Factory prototype, not payment approval software. ChatGPT assisted with implementation, tests, docs, and demo production. Results are reported only for runs actually performed.

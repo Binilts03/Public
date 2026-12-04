@@ -1,7 +1,5 @@
-.opencode/cache/
-node_modules/
-*.log
-test-results/
 __pycache__/
-gateway_calls.jsonl
-evals/e2e_traces/
+.venv/
+.env*
+run*/
+*.pyc
