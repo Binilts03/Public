@@ -1,18 +1,29 @@
-# Innodata AI Hackathon: AuditBoard Bench, Release Board edition
+# Innodata AI Hackathon: Review-State Reasoning Factory
 
 **Track:** Visual Task Factory  
-**Title:** AuditBoard Bench: Does a vision model follow a payment hold?
+**Title:** Review-State Reasoning Factory
 
-**Short description:** A synthetic visual task factory that tests whether a model can read a release status, bind approval and hold fields to the same request, change its answer after a meaningful edit, and preserve it after a cosmetic edit.
+**Short description:** A synthetic visual benchmark that asks a model to identify the request that satisfies the checklist, scope, or evidence rules shown on a board. A rule-relevant edit changes the answer; a presentation-only edit preserves it. This tests whether a model follows the visible conditions rather than choosing a request that merely looks plausible.
 
-**What it does:** Each board has four request rows. One family asks the model to identify the request marked READY. The other asks it to identify the request that is both APPROVED and CLEAR. For each case, the factory produces a reference board, an intervention that swaps which row qualifies without changing the visible word counts, and a redraw whose answer stays the same. Cases use explicit labels, large type, and no color-only distinctions.
+## Dataset and verification
 
-**How we verified it:** The evaluation set contains 108 images in 36 triplets; a separate 12-image pilot uses disjoint row layouts within each family. A rule engine and a separately implemented oracle agree before an image is exported. Layout-aware OCR then re-reads the PNGs, verifies each field and recomputes the answer. All 120 core PNGs passed this check. It is not an independent human review. Gold answers are kept out of all image-model requests and distributed separately from model inputs.
+- 189 synthetic images in 63 matched triplets: 27 pilot images and 162 evaluation images.
+- Each triplet contains a reference board, an edit that changes the correct request ID, and a redraw that preserves it. The generator requires a plausible alternative that each tested condition rules out.
+- A separately implemented verifier reconstructed and solved all 189 rendered images. The condition audit passed and all 18 regression tests passed. A clean regeneration reproduced the frozen dataset files byte-for-byte.
+- No client data or real approvals are used. For an independent model run, provide only the individual image and its question; keep reference answers, seeds, and triplet membership out of the prompt.
 
-**Observed model results:** Local Qwen3-VL-2B got 108/108 held-out IDs and 36/36 whole triplets correct. The 12-image pilot and four text controls all passed. This is a capability check, not a frontier comparison.
+## Model evidence and limits
 
-**How to interpret results:** Use exact request-ID accuracy, correct reference/intervention pairs, and complete-triplet accuracy. A deterministic responder given only the unordered text fields cannot get both members of a decisive pair right. These tasks are an interpretable capability calibration suite, not a frontier leaderboard, a human readability study, or payment authorization software. The original multi-rule/arithmetic experiment and its confound are documented separately rather than pooled into the new score.
+| Run | Exact request IDs | Complete triplets |
+| --- | ---: | ---: |
+| Exploratory GPT-6.2 assessment in the development chat, evaluation split | 161/162 | 53/54 |
+| Separate local Qwen3-VL-2B Q8 smoke test, nine pilot images | 6/9 | 1/3 |
 
-**Development disclosure:** ChatGPT assisted with design, implementation, testing, documentation, and the synthetic-narration demo. This submission uses no client data or real payment records. The evaluation uses a locally run open-weight model; no paid API calls were needed for the rebuilt dataset.
+The GPT-6.2 result was recomputed from saved contact-sheet responses. It was not a blinded, isolated per-image run. The Qwen test used individual images and all nine responses were valid; it is too small to rank models or draw conclusions by task family. The archived assessment's only reported error was on an evidence case where both alternative checks failed. There is no full independent model run on the 162 evaluation images or blinded human review. Do not pool the two runs or reuse the earlier Release Board scores.
 
-**Portal materials:** Use the public `auditboard-bench` branch, the technical report, and the new Release Board MP4. The older reconciliation demo is superseded. Use the judge archive if the organizer requests dataset files, and the input-only archive for anyone running independent inference.
+## Portal materials
+
+- **Public repository:** [Review-State frozen release and reproduction instructions](https://github.com/Binilts03/Public/tree/da20dff846b3ff9c57b8e0d70a6e1157dec29dde/review-state-release).
+- **Technical documentation:** `EVALUATION_REPORT.md` and `RUN_WITHOUT_CODEX.md` inside the verified release archive. The release instructions also cover generation checks and scoring.
+- **Demo:** Upload `innodata-review-state-demonstration-final.mp4`, not the earlier Release Board demo.
+- **AI-use disclosure:** ChatGPT assisted with design, implementation, testing, documentation, and the demo. The separate Qwen pilot ran locally without paid API calls.
