@@ -1,6 +1,15 @@
 # AuditBoard Bench
 
-**Current Innodata entry:** [Release Board](v2/README.md), the rebuilt benchmark with [verified results on 108 held-out images](v2/RESULTS.md) and [submission copy](docs/submission.md). The original reconciliation experiment below is retained for comparison; it is not the submission dataset.
+**Current Innodata entry: Review-State Reasoning Factory**
+
+Review-State tests whether a vision model can find the request that satisfies visible checklist, scope, and evidence rules. The frozen release contains **189 synthetic images in 63 triplets**: 27 pilot images and 162 evaluation images.
+
+- [Frozen release and reproduction instructions](review-state-release/README.md)
+- [Submission write-up and evaluation limitations](docs/submission.md)
+
+[Release Board (v2)](v2/README.md) and its [results](v2/RESULTS.md) are retained as a separate earlier experiment. Its scores and demo do not belong to Review-State.
+
+## Original payment-reconciliation benchmark
 
 **Can a vision model follow the evidence, or is it just reading the amounts?**
 
